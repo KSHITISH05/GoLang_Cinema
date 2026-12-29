@@ -1,0 +1,16 @@
+# Go build outputs
+*.exe
+/bin/
+
+# Secrets — never commit
+.env
+.env.*
+
+# Node / Next.js (Phase 5)
+node_modules/
+.next/
+
+# Editor / OS junk
+.vscode/
+.DS_Store
+Thumbs.db
