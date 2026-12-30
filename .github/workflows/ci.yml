@@ -1,0 +1,21 @@
+# CI = GitHub checks every push on its own computer.
+name: CI
+
+# WHEN to run: every push and every pull request.
+on: [push, pull_request]
+
+jobs:
+  test:
+    # WHERE to run: a fresh Linux machine from GitHub (free for public repos).
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Download your repo's code onto that machine.
+      - uses: actions/checkout@v4
+      # 2. Install Go, using the version written in go.mod.
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # 3. The same checks you run locally.
+      - run: go vet ./...
+      - run: go build ./...
+      - run: go test -race ./...

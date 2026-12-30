@@ -1,6 +1,7 @@
 # Progress
 
-**Current:** M0 Step 4: commit + push M0. Then Phase 0 CI.
+**Current:** Phase 0 final step: GitHub Actions CI (`.github/workflows/ci.yml`)
+- M0 COMPLETE: commit `7e184b6` pushed to GitHub
 - M0 Step 3 done: cmd/main.go prints a line; `go run ./cmd`, `go vet`, `go build` pass; internal/ created (empty)
 - M0 Step 1 done: Go 1.25.1, VS Code Go extension installed
 - M0 Step 2 done: `go mod init github.com/KSHITISH05/GoLang_Cinema` → go.mod
@@ -24,6 +25,8 @@
 - remote `origin` = saved nickname for the GitHub address; `-u` remembers the pairing
 - GitHub rejects passwords in the terminal; log in with a browser (`gh auth login`)
 - CRLF/LF warning on Windows is harmless
+- `.` = "this folder and everything in it"; `git add` needs a path; always `git commit -m "msg"` (no -m opens Vim; `:q!` quits)
+- ✏️ modified = tracked file changed; ❓ untracked = git has never seen it
 - Go uses subcommands (`go version`), not flags (`--version`)
 - package = one folder of .go files; `package main` + `func main()` = runnable program; `internal/` = private to this module
 - Capital first letter = exported (public), e.g. fmt.Println; every `{` needs a `}`
