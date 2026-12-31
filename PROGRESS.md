@@ -1,6 +1,9 @@
 # Progress
 
-**Current:** M1 commit + push, then M2 (Booking struct + ErrSeatAlreadyBooked)
+**Current:** commit + push M2, then M3 Step 1: internal/booking/memory_store.go (MemoryStore + NewMemoryStore)
+- M2 COMPLETE: Booking struct (SeatID string, ExpiresAt time.Time) + ErrSeatAlreadyBooked
+- M1 COMPLETE: commit d310340 pushed; CI fix 47cc2ec (go build -o /dev/null)
+- PHASE 0 COMPLETE: CI green on the M1 commit ✅
 - M1 Step 4 done: main.go imports internal/utils and calls utils.WriteJSON with error check
 - M1 Step 3 done (Claude typed it at my request): internal/utils/json.go WriteJSON(w, status, data) error
 - M1 Step 2 done: Movie struct with json tags; GET /movies returns a JSON list
@@ -44,4 +47,6 @@
 - Go has no exceptions: return `error` (nil = success); headers → WriteHeader(status) → body
 - import own package by module path + folder; unused imports/variables = compile error
 - `if err := f(); err != nil { }` = call + check in one line
+- sentinel error: `var ErrX = errors.New("...")`, compare with `err == ErrX`; var because constants can't hold errors
+- domain = core business types with no HTTP/Redis; seat IDs like "A1" are strings
 - module = the whole project; `go.mod` holds its name (import path), Go version and dependencies
