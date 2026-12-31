@@ -1,6 +1,9 @@
 # Progress
 
-**Current:** commit + push M2, then M3 Step 1: internal/booking/memory_store.go (MemoryStore + NewMemoryStore)
+**Current:** commit + push M2/M3, then M4 (BookingStore interface + Service)
+- M3 COMPLETE: ListBookings(movieID) []Booking (range over map + append)
+- M3 Step 2 done: Book(b) error, key "movieID:seatID", returns ErrSeatAlreadyBooked if taken
+- M3 Step 1 done: MemoryStore{bookings map[string]Booking} + NewMemoryStore()
 - M2 COMPLETE: Booking struct (SeatID string, ExpiresAt time.Time) + ErrSeatAlreadyBooked
 - M1 COMPLETE: commit d310340 pushed; CI fix 47cc2ec (go build -o /dev/null)
 - PHASE 0 COMPLETE: CI green on the M1 commit ✅
@@ -49,4 +52,8 @@
 - `if err := f(); err != nil { }` = call + check in one line
 - sentinel error: `var ErrX = errors.New("...")`, compare with `err == ErrX`; var because constants can't hold errors
 - domain = core business types with no HTTP/Redis; seat IDs like "A1" are strings
+- map[K]V = lookup table; always create it (nil map write = panic); NewXxx() = Go's constructor convention; return a pointer to share one value
+- method = func with a receiver `(s *T)`; pointer receiver when it changes the value; s ≈ C++ this
+- comma-ok lookup `v, ok := m[k]`; `_` throws a value away; return nil = success
+- `for _, v := range m` loops a map (random order); `result = append(result, v)` (always assign back)
 - module = the whole project; `go.mod` holds its name (import path), Go version and dependencies
