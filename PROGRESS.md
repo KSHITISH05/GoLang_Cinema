@@ -1,6 +1,11 @@
 # Progress
 
-**Current:** Phase 0 final step: GitHub Actions CI (`.github/workflows/ci.yml`)
+**Current:** M1 commit + push, then M2 (Booking struct + ErrSeatAlreadyBooked)
+- M1 Step 4 done: main.go imports internal/utils and calls utils.WriteJSON with error check
+- M1 Step 3 done (Claude typed it at my request): internal/utils/json.go WriteJSON(w, status, data) error
+- M1 Step 2 done: Movie struct with json tags; GET /movies returns a JSON list
+- M1 Step 1 done: ServeMux + `GET /movies` handler + ListenAndServe on :8080, tested with curl
+- Phase 0: ci.yml pushed (commit bd103ec) but the run was stuck "queued". Check the Actions tab and close Phase 0 when it's green.
 - M0 COMPLETE: commit `7e184b6` pushed to GitHub
 - M0 Step 3 done: cmd/main.go prints a line; `go run ./cmd`, `go vet`, `go build` pass; internal/ created (empty)
 - M0 Step 1 done: Go 1.25.1, VS Code Go extension installed
@@ -14,6 +19,7 @@
 - Phase 0 Step 4: repo https://github.com/KSHITISH05/GoLang_Cinema, `git remote add origin`, logged in via `gh auth login`, `git push -u origin main` ✅
 
 ## Next
+- (Planned) Phase 2 now includes TMDB live movie sync (now-playing movies, refreshed every 24h)
 1. M0: `go version`, VS Code Go extension, `go mod init`, folders `cmd/` and `internal/` → commit + push
 2. Phase 0 finish: GitHub Actions CI (`go vet`, `go build`, `go test -race`) → green check = Phase 0 exit
 
@@ -30,4 +36,12 @@
 - Go uses subcommands (`go version`), not flags (`--version`)
 - package = one folder of .go files; `package main` + `func main()` = runnable program; `internal/` = private to this module
 - Capital first letter = exported (public), e.g. fmt.Println; every `{` needs a `}`
+- ServeMux = router; route pattern "METHOD /path" needs the space (without it, "GET" is read as a host → 404)
+- handler = func(w http.ResponseWriter, r *http.Request); `:=` = declare + assign; restart `go run` after edits
+- struct + struct tags (`json:"id"` sets the JSON key); only Capital fields are encoded; slice literal `[]Movie{...}`
+- json.NewEncoder(w).Encode(v) writes JSON into the reply; set the Content-Type header first
+- own package = folder (internal/utils → package utils); func Name(params) ReturnType; `any` = any type
+- Go has no exceptions: return `error` (nil = success); headers → WriteHeader(status) → body
+- import own package by module path + folder; unused imports/variables = compile error
+- `if err := f(); err != nil { }` = call + check in one line
 - module = the whole project; `go.mod` holds its name (import path), Go version and dependencies

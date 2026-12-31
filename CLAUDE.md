@@ -66,7 +66,7 @@ Goal: a real product, desktop-first. Postgres holds permanent data. Redis holds 
 |---|---|---|
 | 0 | git init, .gitignore, GitHub repo, push, GitHub Actions CI (`go vet`, `go build`, `go test -race`) | Repo on GitHub, CI green |
 | 1 | Milestones M0–M10, commit + push after each one | `go test -race ./...` passes; the hold/confirm/release flow works via curl |
-| 2 | PostgreSQL (migrations + sqlc/pgx): Movie → Cinema → Screen → Seat layout → Show → Booking; show-scoped holds `hold:{showID}:{seat}` | The full flow for a specific show; data survives a restart |
+| 2 | PostgreSQL (migrations + sqlc/pgx): Movie → Cinema → Screen → Seat layout → Show → Booking; show-scoped holds `hold:{showID}:{seat}`; **TMDB live movie sync**: a background goroutine (time.Ticker, every 24h) fetches TMDB "now playing" (region=IN) via http.Client and upserts the movies into Postgres; API key in `.env` | The full flow for a specific show; data survives a restart; new TMDB releases appear in `GET /movies` without code changes |
 | 3 | Auth: email+password (bcrypt), Google OAuth, phone OTP (SMS mocked in dev), guest checkout; ownership checks (403) | Each login method works; nobody can confirm another user's hold |
 | 4 | UI/UX design via `/design-consultation`, `/design-shotgun` → `DESIGN.md` + wireframes | User approves the design |
 | 5 | Next.js (App Router, TS) in `web/`: movies → showtimes → seat map (2-min countdown) → checkout → my bookings | End-to-end booking in the browser |
