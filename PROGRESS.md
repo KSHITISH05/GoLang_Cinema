@@ -1,6 +1,13 @@
 # Progress
 
-**Current:** commit + push M4, then M5 (handlers HoldSeat + ListSeats, wire routes, curl.exe)
+**Current:** commit + push M5, then M6 (prove the race with goroutines, go test -race, fix with sync.RWMutex)
+- M5 COMPLETE (Step 4 typed by Claude at my request): main.go wires store → service → handler; routes POST .../hold and GET .../seats; curl tests: [] / 201 / 409 / 400 / list ✅
+- M5 Step 3 done (Claude typed it at my request): ListSeats, nil → [] so JSON is never null
+- M5 Step 2b done (Claude typed it at my request): r.PathValue, errors.Is → 409, other error → 500, success → 201
+- handler.go explanation comments now use //! (red), because custom Better Comments tags need a full VS Code restart
+- M5 Step 2a done: holdRequest + Decode(&req) + 400 if user_id missing (explained in handler.go with //@ pink comments)
+- M5 Step 1 done: Handler{svc *Service} + NewHandler
+- M4 committed + pushed (374e039)
 - M4 COMPLETE: Service.HoldSeat (status "held", 2-min ExpiresAt, returns (Booking, error)) + Service.ListBookings
 - service.go comments colour-coded with Better Comments (.vscode/settings.json): //^ header, //# interface, //$ struct, //% NewService, //& HoldSeat
 - M4 Step 1 done: BookingStore interface, Service{store BookingStore}, NewService (dependency injection)
@@ -64,4 +71,8 @@
 - interfaces live where they're USED (service.go), not where implemented; no * on interface fields
 - multiple return values `(Booking, error)`; return early on error; time.Now().Add(2 * time.Minute)
 - business rules live in the Service, storage in the store, HTTP in handlers
+- Decode(&req) reads JSON into a struct (opposite of Encode); `&` lets Decode fill OUR variable
+- 400 Bad Request = client's mistake; write the error reply, then `return`
+- r.PathValue("x") reads {x} from the route; errors.Is(err, ErrX) checks a sentinel; 201 Created, 409 Conflict, 500 Internal
+- method value: pass h.HoldSeat (no ()) so the router calls it later; register routes BEFORE ListenAndServe
 - module = the whole project; `go.mod` holds its name (import path), Go version and dependencies

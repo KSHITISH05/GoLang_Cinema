@@ -12,6 +12,7 @@ import (
 	"log"
 	"net/http"//  net/http is Go's built-in web server package. You need no framework (no Express, no Boost.Beast); the standard library is enough.
     "github.com/KSHITISH05/GoLang_Cinema/internal/utils"
+	"github.com/KSHITISH05/GoLang_Cinema/internal/booking"
 )
 
 // ── M1 STEP 2a: The Movie struct (type it ABOVE func main, outside any function) ──
@@ -51,6 +52,22 @@ func main(){
 		// WHY: If writing fails, we log it. We can't send an error reply, because
 		//      the status is already sent. (Go: never silently ignore an error.)
 	})
+
+	// ── M5 STEP 4: Wire the layers together and register the routes ──
+	// WHY: This is where the 3 layers are built, bottom to top, and handed to each other
+	//      (dependency injection): store → service → handler. In M7 only the first line changes.
+	// WHY: h.HoldSeat WITHOUT () is a "method value": we hand the router the function itself,
+	//      bound to h, instead of calling it now. The router calls it later, once per request.
+	//      (C++: like std::bind(&Handler::HoldSeat, h) or a lambda capturing h.)
+	// WHY: {movieID} and {seatID} in the pattern are what r.PathValue reads in the handler.
+	// WHY: These lines go BEFORE ListenAndServe, because ListenAndServe blocks forever.
+	store := booking.NewMemoryStore()
+	svc := booking.NewService(store)
+	h := booking.NewHandler(svc)
+
+	mux.HandleFunc("POST /movies/{movieID}/seats/{seatID}/hold", h.HoldSeat)
+	mux.HandleFunc("GET /movies/{movieID}/seats", h.ListSeats)
+
 	log.Fatal(http.ListenAndServe(":8080", mux))
 	
 
