@@ -1,6 +1,10 @@
 # Progress
 
-**Current:** commit + push M2/M3, then M4 (BookingStore interface + Service)
+**Current:** commit + push M4, then M5 (handlers HoldSeat + ListSeats, wire routes, curl.exe)
+- M4 COMPLETE: Service.HoldSeat (status "held", 2-min ExpiresAt, returns (Booking, error)) + Service.ListBookings
+- service.go comments colour-coded with Better Comments (.vscode/settings.json): //^ header, //# interface, //$ struct, //% NewService, //& HoldSeat
+- M4 Step 1 done: BookingStore interface, Service{store BookingStore}, NewService (dependency injection)
+- M2 committed (c840fa3), M3 committed + pushed (aba93ca)
 - M3 COMPLETE: ListBookings(movieID) []Booking (range over map + append)
 - M3 Step 2 done: Book(b) error, key "movieID:seatID", returns ErrSeatAlreadyBooked if taken
 - M3 Step 1 done: MemoryStore{bookings map[string]Booking} + NewMemoryStore()
@@ -56,4 +60,8 @@
 - method = func with a receiver `(s *T)`; pointer receiver when it changes the value; s ≈ C++ this
 - comma-ok lookup `v, ok := m[k]`; `_` throws a value away; return nil = success
 - `for _, v := range m` loops a map (random order); `result = append(result, v)` (always assign back)
+- interface = list of methods (a contract); types match it automatically; "accept interfaces, return structs"
+- interfaces live where they're USED (service.go), not where implemented; no * on interface fields
+- multiple return values `(Booking, error)`; return early on error; time.Now().Add(2 * time.Minute)
+- business rules live in the Service, storage in the store, HTTP in handlers
 - module = the whole project; `go.mod` holds its name (import path), Go version and dependencies
